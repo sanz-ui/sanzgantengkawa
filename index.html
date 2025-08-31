@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tugas IPA</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      transition: background 0.8s ease-in-out, opacity 0.8s;
+      opacity: 0;
+    }
+    h1, h2, h3 {
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    }
+    h1 i {
+      margin-right: 10px;
+      color: #2980b9;
+      animation: shake 0.6s ease-in-out;
+    }
+    @keyframes shake {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(-15deg); }
+      50% { transform: rotate(15deg); }
+      75% { transform: rotate(-10deg); }
+      100% { transform: rotate(0deg); }
+    }
+    .page {
+      display: none;
+      padding: 30px;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+    .page.active {
+      display: block;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 15px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      background: #3498db;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.2s, background 0.3s;
+    }
+    .btn:hover {
+      background: #2980b9;
+      transform: scale(1.05);
+    }
+    ul {
+      margin-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Halaman 1 -->
+  <div id="page1" class="page active" style="background: linear-gradient(135deg, #74ebd5, #9face6); text-align:center; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+    <h1><i class="fas fa-book"></i> Tugas IPA</h1>
+    <button class="btn" onclick="goToPage(2)">Penanggulangan Sistem Ekskresi</button>
+  </div>
+
+  <!-- Halaman 2 -->
+  <div id="page2" class="page" style="background: linear-gradient(135deg, #a8edea, #fed6e3); color:#2c3e50;">
+    <h2 style="text-align:center; color:#16a085;">Penanggulangan Sistem Ekskresi</h2>
+
+    <p>Minum air putih yang cukup, mengonsumsi makanan sehat dan bergizi seimbang, berolahraga secara teratur, tidak merokok dan membatasi alkohol, menjaga berat badan ideal, tidak menahan buang air, serta melakukan pemeriksaan kesehatan rutin.</p>
+
+    <h3><i class="fas fa-tint"></i> 1. Jaga Asupan Cairan</h3>
+    <p>Minum air putih yang cukup: untuk membantu ginjal bekerja optimal menyaring limbah dan mencegah dehidrasi.</p>
+
+    <h3><i class="fas fa-utensils"></i> 2. Atur Pola Makan</h3>
+    <ul>
+      <li>Kurangi konsumsi garam: untuk menjaga tekanan darah stabil dan tidak membebani ginjal.</li>
+      <li>Perbanyak konsumsi sayuran, buah-buahan, dan biji-bijian: untuk asupan nutrisi yang seimbang.</li>
+      <li>Hindari makanan olahan atau tinggi lemak: karena bisa membebani kerja hati dan ginjal.</li>
+    </ul>
+
+    <h3><i class="fas fa-running"></i> 3. Aktif Secara Fisik</h3>
+    <p>Berolahraga secara teratur (minimal 30 menit per hari) untuk melancarkan sirkulasi darah dan menunjang fungsi organ ekskresi.</p>
+
+    <h3><i class="fas fa-ban-smoking"></i> 4. Hindari Kebiasaan Buruk</h3>
+    <ul>
+      <li>Jangan merokok: karena zat kimia dalam rokok dapat merusak jaringan tubuh.</li>
+      <li>Batasi atau hindari minuman beralkohol: yang berbahaya bagi kinerja hati dan ginjal.</li>
+    </ul>
+
+    <h3><i class="fas fa-soap"></i> 5. Jaga Kebersihan dan Kesehatan Tubuh</h3>
+    <ul>
+      <li>Tidak menahan buang air kecil: karena bisa meningkatkan risiko infeksi saluran kemih.</li>
+      <li>Jaga kebersihan diri: untuk mencegah infeksi, misalnya menjaga kebersihan tangan dan pakaian.</li>
+      <li>Istirahat yang cukup: agar tubuh dan organ ekskresi memiliki waktu untuk pulih dan berfungsi optimal.</li>
+    </ul>
+
+    <h3><i class="fas fa-stethoscope"></i> 6. Lakukan Pemeriksaan Kesehatan Berkala</h3>
+    <p>Lakukan check-up rutin: untuk mendeteksi dini masalah pada ginjal atau hati, terutama jika memiliki riwayat diabetes atau hipertensi.</p>
+
+    <h3><i class="fas fa-exclamation-triangle"></i> 7. Hindari Zat Berbahaya</h3>
+    <p>Hindari penggunaan obat-obatan atau suplemen secara berlebihan tanpa pengawasan dokter karena dapat membebani kerja organ ekskresi.</p>
+
+    <div style="text-align:center; margin-top:30px;">
+      <button class="btn" style="background:#e67e22;" onclick="goToPage(1)">⬅ Kembali ke Halaman 1</button>
+    </div>
+  </div>
+
+  <script>
+    document.body.style.opacity = "1"; // fade in halaman
+
+    function goToPage(num) {
+      document.body.style.opacity = "0"; // fade out
+      setTimeout(() => {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById("page"+num).classList.add('active');
+        document.body.style.opacity = "1"; // fade in lagi
+      }, 600);
+    }
+  </script>
+</body>
+</html>
